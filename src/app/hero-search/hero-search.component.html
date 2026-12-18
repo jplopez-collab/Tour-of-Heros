@@ -5,7 +5,21 @@
   <ul class="search-result">
     <li *ngFor="let hero of heroes$ | async" >
       <a routerLink="/detail/{{hero.id}}">
-        {{hero.name}}
+        {{hero.name}} - <span class="heroClass">{{hero.heroClass}}</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<div id="searchByClass-component">
+  <label for="search-box-class">Class filter</label>
+  <input #classSearchBox id="search-box-class"
+         (input)="searchByClass(classSearchBox.value)" />
+
+  <ul class="searchByClass-result">
+    <li *ngFor="let hero of heroesByClass$ | async">
+      <a routerLink="/detail/{{hero.id}}">
+        {{hero.name}} - <span class="heroClass">{{hero.heroClass}}</span>
       </a>
     </li>
   </ul>

@@ -45,3 +45,8 @@ ul.search-result {
   margin-top: 0;
   padding-left: 0;
 }
+
+.heroClass {
+  font-style: italic;
+  color: #888888;
+}

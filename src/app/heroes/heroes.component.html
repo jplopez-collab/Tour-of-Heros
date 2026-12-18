@@ -2,7 +2,7 @@
 <ul class="heroes">
   <li *ngFor="let hero of heroes">
     <a routerLink="/detail/{{hero.id}}">
-      <span class="badge">{{hero.id}}</span> {{hero.name}}
+      <span class="badge">{{hero.id}}</span> {{hero.name}} <span class="heroClass">{{hero.heroClass}}</span>
     </a>
     <button type="button" class="delete" title="delete hero"
     (click)="delete(hero)">x</button>
@@ -11,9 +11,11 @@
 
 <div>
   <label for="new-hero">Hero name: </label>
-  <input id="new-hero" #heroName />
+  <input id="new-hero" #heroName/>
+  <label for="new-hero">Hero class: </label>
+  <input id="new-hero" #heroClass/>
   <!-- (click) passes input value to add() and then clears the input -->
-  <button type="button" class="add-button" (click)="add(heroName.value); heroName.value=''">
+  <button type="button" class="add-button" (click)="add(heroName.value, heroClass.value); heroName.value=''; heroClass.value=''">
     Add hero
   </button>
 </div>

@@ -8,15 +8,15 @@ import { Hero } from './hero';
 export class InMemoryDataService implements InMemoryDbService {
   createDb() {
     const heroes = [
-      { id: 12, name: 'Dr. Nice' },
-      { id: 13, name: 'Bombasto' },
-      { id: 14, name: 'Celeritas' },
-      { id: 15, name: 'Magneta' },
-      { id: 16, name: 'RubberMan' },
-      { id: 17, name: 'Dynama' },
-      { id: 18, name: 'Dr. IQ' },
-      { id: 19, name: 'Magma' },
-      { id: 20, name: 'Tornado' }
+      { id: 12, name: 'Dr. Nice', heroClass: 'Support' },
+      { id: 13, name: 'Bombasto', heroClass: 'Mage' },
+      { id: 14, name: 'Celeritas', heroClass: 'Nicromancer' },
+      { id: 15, name: 'Magneta', heroClass: 'Nicromancer' },
+      { id: 16, name: 'RubberMan', heroClass: 'Archer' },
+      { id: 17, name: 'Dynama', heroClass: 'Mage' },
+      { id: 18, name: 'Dr. IQ', heroClass: 'Support' },
+      { id: 19, name: 'Magma', heroClass: 'Warrior' },
+      { id: 20, name: 'Tornado', heroClass: 'Warrior' }
     ];
     return {heroes};
   }

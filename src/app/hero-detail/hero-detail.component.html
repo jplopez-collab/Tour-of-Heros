@@ -5,6 +5,10 @@
     <label for="hero-name">Hero name: </label>
     <input id="hero-name" [(ngModel)]="hero.name" placeholder="Hero name"/>
   </div>
+  <div>
+    <label for="hero-heroClass">Hero class: </label>
+    <input id="hero-heroClass" [(ngModel)]="hero.heroClass" placeholder="Hero class"/>
+  </div>
   <button type="button" (click)="goBack()">go back</button>
   <button type="button" (click)="save()">save</button>
 </div>

@@ -88,3 +88,8 @@ button.delete:hover {
   background-color: #525252;
   color: white;
 }
+
+.heroClass {
+  font-style: italic;
+  color: #085820;
+}

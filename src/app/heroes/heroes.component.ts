@@ -23,10 +23,11 @@ export class HeroesComponent implements OnInit {
     .subscribe(heroes => this.heroes = heroes);
   }
 
-  add(name: string): void {
+  add(name: string, heroClass: string): void {
     name = name.trim();
-    if (!name) { return; }
-    this.heroService.addHero({ name } as Hero)
+    heroClass = heroClass.trim();
+    if (!name || !heroClass) { return; }
+    this.heroService.addHero({ name, heroClass } as Hero)
       .subscribe(hero => {
         this.heroes.push(hero);
       });

@@ -106,4 +106,18 @@ export class HeroService {
         catchError(this.handleError<Hero[]>('searchHeroes', []))
       );
     }
+
+    /* GET heroes whose class name contains search term */
+    searchHeroesByClass(term: string): Observable<Hero[]> {
+      if (!term.trim()) {
+        // if not search term, return empty hero array.
+        return of([]);
+      }
+      return this.http.get<Hero[]>(`${this.heroesUrl}/?heroClass=${term}`).pipe(
+        tap(x => x.length ?
+          this.log(`found heroes matching "${term}"`) :
+          this.log(`no heroes matching "${term}"`)),
+        catchError(this.handleError<Hero[]>('searchHeroesByClass', []))
+      );
+    }
 }
