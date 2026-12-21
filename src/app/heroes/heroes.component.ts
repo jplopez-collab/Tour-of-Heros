@@ -11,6 +11,7 @@ import { HeroService } from '../hero.service';
 })
 export class HeroesComponent implements OnInit {
   heroes: Hero[] = [];
+  selectedHero: Hero | null = null;
 
   constructor(private heroService: HeroService) { }
 
@@ -21,6 +22,10 @@ export class HeroesComponent implements OnInit {
   getHeroes(): void {
     this.heroService.getHeroes()
     .subscribe(heroes => this.heroes = heroes);
+  }
+
+  selectHero(hero: Hero): void {
+    this.selectedHero = hero;
   }
 
   add(name: string, heroClass: string): void {
@@ -34,7 +39,16 @@ export class HeroesComponent implements OnInit {
   }
 
   delete(hero: Hero): void {
+    if (this.selectedHero?.id === hero.id) {
+      this.selectedHero = null;
+    }
     this.heroes = this.heroes.filter(h => h !== hero);
     this.heroService.deleteHero(hero.id).subscribe();
+  }
+
+  save(): void {
+    if (this.selectedHero) {
+      this.heroService.updateHero(this.selectedHero).subscribe();
+    }
   }
 }

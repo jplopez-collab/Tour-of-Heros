@@ -1,30 +1,55 @@
 
-<plex-layout [main] = "8">
+<plex-layout [main]="selectedHero ? 8 : 12">
   <plex-layout-main>
-      <header>
-          <h2>My Heroes</h2>
-      </header>                    
-     <plex-list height="70%">
-                <plex-heading [sticky]="true">
-                    <b label>Nombre</b>
-                    <b badge>Clase</b>
-                </plex-heading>
-                <plex-item *ngFor="let hero of heroes">
-                    <plex-bool name="activo"></plex-bool>
-                    <plex-label titulo="{{hero.name}}" size="sm"></plex-label>
-                    
-                    <plex-badge type="success">{{hero.heroClass}}</plex-badge>
-                    <plex-button type="warning" size="sm" icon="pencil" prefix="adi"[routerLink]="['/detail', hero.id]">EDITAR</plex-button>
-                    <plex-button type="danger" size="sm" icon="cesto" prefix="adi"(click)="delete(hero)">ELIMINAR</plex-button>
-                </plex-item> 
-            </plex-list>
-             
+    <header>
+      <h2>My Heroes</h2>
+    </header>                    
+    <plex-list height="70%">
+      <plex-heading [sticky]="true">
+        <b label>Nombre</b>
+        <b badge>Clase</b>
+      </plex-heading>
+      <plex-item
+          *ngFor="let hero of heroes"
+          (click)="selectHero(hero)"
+          [selected]="selectedHero?.id === hero.id">
+          <plex-label titulo="{{hero.name}}" size="sm"></plex-label>                  
+          <plex-badge type="success">{{hero.heroClass}}</plex-badge>
+          <plex-button type="warning" size="sm" icon="pencil" prefix="adi"[routerLink]="['/detail', hero.id]">EDITAR</plex-button>
+          <plex-button type="danger" size="sm" icon="cesto" prefix="adi"(click)="delete(hero)">ELIMINAR</plex-button>
+       </plex-item> 
+    </plex-list>   
   </plex-layout-main>
 
-  <plex-layout-sidebar>
-    <header>
-       <h2>EDITAR</h2>
-    </header>
+  <plex-layout-sidebar type="invert">
+    <ng-container *ngIf="selectedHero as hero; else noHeroSelected">
+      <div>
+      
+      <h2>{{hero.name | uppercase}} Details</h2>
+      
+  </div>
+        <div>
+          <label>
+            id:
+          </label>{{hero.id}}
+        </div>
+        <div>
+          <label for="hero-name">Hero name: </label>
+          <input id="hero-name" [(ngModel)]="hero.name" placeholder="Hero name"/>
+        </div>
+        <div>
+          <label for="hero-heroClass">Hero class: </label>
+          <input id="hero-heroClass" [(ngModel)]="hero.heroClass" placeholder="Hero class"/>
+        </div>
+        <div>
+          <plex-button type="warning" size="sm" icon="cruz" prefix="adi"(click)="selectedHero=null" title="Cancelar">CANCELAR</plex-button>
+          <plex-button type="success" size="sm" icon="check" prefix="adi"(click)="save()" title="Guardar">GUARDAR</plex-button>
+        </div>
+        
+    </ng-container>
+          <ng-template #noHeroSelected>
+            <p>Selecciona un héroe de la lista para ver sus detalles.</p>
+          </ng-template>
   </plex-layout-sidebar>
 </plex-layout>
 
