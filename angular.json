@@ -25,17 +25,18 @@
               "src/assets"
             ],
             "styles": [
+              "node_modules/@andes/icons/css/andes-icons.css",
+              "src/plex.scss",
               "src/styles.css"
-            ],
-            "scripts": []
+            ]
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
+                  "maximumWarning": "3mb",
+                  "maximumError": "5mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -87,6 +88,8 @@
               "src/assets"
             ],
             "styles": [
+              "node_modules/@andes/icons/css/andes-icons.css",
+              "src/plex.scss",
               "src/styles.css"
             ],
             "scripts": []

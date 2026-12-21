@@ -1,11 +1,9 @@
-<h1>{{title}}</h1>
-<nav>
-  <div>
-    <a routerLink="/dashboard">Dashboard</a>
-  </div>
-  <div>
-    <a routerLink="/heroes">Heroes</a>
-  </div>
-</nav>
-<router-outlet></router-outlet>
+<plex-app>
+  <div main-menu class=“menu”>
+    <plex-menu [items]="menuItems"></plex-menu>
+  </div>
+</plex-app>
+
 <app-messages></app-messages>
+  
+

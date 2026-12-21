@@ -1,13 +1,33 @@
-<h2>My Heroes</h2>
-<ul class="heroes">
-  <li *ngFor="let hero of heroes">
-    <a routerLink="/detail/{{hero.id}}">
-      <span class="badge">{{hero.id}}</span> {{hero.name}} <span class="heroClass">{{hero.heroClass}}</span>
-    </a>
-    <button type="button" class="delete" title="delete hero"
-    (click)="delete(hero)">x</button>
-  </li>
-</ul>
+
+<plex-layout [main] = "8">
+  <plex-layout-main>
+      <header>
+          <h2>My Heroes</h2>
+      </header>                    
+     <plex-list height="70%">
+                <plex-heading [sticky]="true">
+                    <b label>Nombre</b>
+                    <b badge>Clase</b>
+                </plex-heading>
+                <plex-item *ngFor="let hero of heroes">
+                    <plex-bool name="activo"></plex-bool>
+                    <plex-label titulo="{{hero.name}}" size="sm"></plex-label>
+                    
+                    <plex-badge type="success">{{hero.heroClass}}</plex-badge>
+                    <plex-button type="warning" size="sm" icon="pencil" prefix="adi"[routerLink]="['/detail', hero.id]">EDITAR</plex-button>
+                    <plex-button type="danger" size="sm" icon="cesto" prefix="adi"(click)="delete(hero)">ELIMINAR</plex-button>
+                </plex-item> 
+            </plex-list>
+             
+  </plex-layout-main>
+
+  <plex-layout-sidebar>
+    <header>
+       <h2>EDITAR</h2>
+    </header>
+  </plex-layout-sidebar>
+</plex-layout>
+
 
 <div>
   <label for="new-hero">Hero name: </label>
