@@ -1,8 +1,13 @@
-<div *ngIf="messageService.messages.length">
+<plex-layout>
+  <div *ngIf="messageService.messages.length">
+    <plex-title size="lg" titulo="MESSAGES" type="success"></plex-title>
+    <plex-button type="info" size="md" icon="reload" prefix="adi" label="Clear messages" title="Clear messages"
+      (click)="messageService.clear()">EDITAR</plex-button>
 
-  <h2>Messages</h2>
-  <button type="button" class="clear"
-          (click)="messageService.clear()">Clear messages</button>
-  <div *ngFor='let message of messageService.messages'> {{message}} </div>
+    <div *ngFor='let message of messageService.messages'>
+      {{message}}
+    </div>
 
-</div>
+  </div>
+
+</plex-layout>

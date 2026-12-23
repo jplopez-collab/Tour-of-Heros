@@ -3,10 +3,12 @@ label {
   color: #435960;
   font-weight: bold;
 }
+
 input {
   font-size: 1em;
   padding: .5rem;
 }
+
 button {
   margin-top: 20px;
   margin-right: .5rem;
@@ -15,11 +17,23 @@ button {
   border-radius: 4px;
   font-size: 1rem;
 }
+
 button:hover {
   background-color: #cfd8dc;
 }
+
 button:disabled {
   background-color: #eee;
   color: #ccc;
   cursor: auto;
+}
+
+.hero-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.hero-detail-actions plex-button:first-child {
+  flex: 0 0 8rem;
 }

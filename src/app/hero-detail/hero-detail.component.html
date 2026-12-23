@@ -1,14 +1,37 @@
-<div *ngIf="hero">
-  <h2>{{hero.name | uppercase}} Details</h2>
-  <div><span>id: </span>{{hero.id}}</div>
-  <div>
-    <label for="hero-name">Hero name: </label>
-    <input id="hero-name" [(ngModel)]="hero.name" placeholder="Hero name"/>
-  </div>
-  <div>
-    <label for="hero-heroClass">Hero class: </label>
-    <input id="hero-heroClass" [(ngModel)]="hero.heroClass" placeholder="Hero class"/>
-  </div>
-  <button type="button" (click)="goBack()">go back</button>
-  <button type="button" (click)="save()">save</button>
-</div>
+<plex-layout [main]="12">
+  <plex-layout-main [type]="type">
+    <plex-grid>
+
+      <!--Detalles del Heroe-->
+      <div *ngIf="editingHero as hero">
+        <plex-title titulo="{{hero.name | uppercase}} Details"></plex-title>
+
+        <div>
+          <span>id: </span>{{hero.id}}
+        </div>
+
+        <div>
+          <plex-label for="hero-name">Hero name: </plex-label>
+          <input id="hero-name" [(ngModel)]="hero.name" placeholder="Hero name" />
+        </div>
+
+        <div>
+          <plex-label for="hero-heroClass">Hero class: </plex-label>
+          <input id="hero-heroClass" [(ngModel)]="hero.heroClass" placeholder="Hero class" />
+        </div>
+
+        <div>
+          <plex-label> </plex-label>
+        </div>
+
+        <!--Guardar/Descartar cambios-->
+        <div>
+          <plex-button type="warning" size="sm" icon="close" prefix="adi" label="CANCELAR" (click)="cancel()"
+            title="Cancelar"></plex-button>
+          <plex-button type="success" size="sm" icon="check" prefix="adi" [label]="hero.id === 0 ? 'CREAR' : 'GUARDAR'"
+            (click)="save()" title="Guardar"></plex-button>
+        </div>
+      </div>
+    </plex-grid>
+  </plex-layout-main>
+</plex-layout>

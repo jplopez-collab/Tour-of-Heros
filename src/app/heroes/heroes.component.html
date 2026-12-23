@@ -1,67 +1,54 @@
-
 <plex-layout [main]="selectedHero ? 8 : 12">
   <plex-layout-main>
-    <header>
-      <h2>My Heroes</h2>
-    </header>                    
-    <plex-list height="70%">
-      <plex-heading [sticky]="true">
-        <b label>Nombre</b>
-        <b badge>Clase</b>
-      </plex-heading>
-      <plex-item
-          *ngFor="let hero of heroes"
-          (click)="selectHero(hero)"
-          [selected]="selectedHero?.id === hero.id">
-          <plex-label titulo="{{hero.name}}" size="sm"></plex-label>                  
-          <plex-badge type="success">{{hero.heroClass}}</plex-badge>
-          <plex-button type="warning" size="sm" icon="pencil" prefix="adi"[routerLink]="['/detail', hero.id]">EDITAR</plex-button>
-          <plex-button type="danger" size="sm" icon="cesto" prefix="adi"(click)="delete(hero)">ELIMINAR</plex-button>
-       </plex-item> 
-    </plex-list>   
+    <plex-title titulo="My heroes"></plex-title>
+
+    <!--Componente de busqueda-->
+    <div>
+      <app-hero-search (nameSearchChange)="searchByName($event)" (classSearchChange)="searchByClass($event)">
+      </app-hero-search>
+    </div>
+
+    <!--Tabla de visualizacion-->
+    <plex-table [columns]="[
+        { key: 'id', label: 'ID', sorteable: true },
+        { key: 'name', label: 'NOMBRE', sorteable: true },
+        { key: 'heroClass', label: 'CLASE', sorteable: true },
+        { key: 'actions', label: 'EDITAR/ELIMINAR' }
+      ]" (sort)="sortHeroes($event)">
+      <plex-title titulo="Heroes list">
+        <plex-table-columns></plex-table-columns>
+      </plex-title>
+      <tr *ngFor="let hero of filteredHeroes" (click)="selectHero(hero)"
+        [attr.aria-selected]="selectedHero?.id === hero.id">
+        <td>{{hero.id}}</td>
+        <td>{{hero.name}}</td>
+        <td>{{hero.heroClass}}</td>
+        <td>
+          <plex-button type="warning" size="sm" icon="pencil" prefix="adi" label="Editar" title="Editar"
+            [routerLink]="['/detail', hero.id]">EDITAR</plex-button>
+          <plex-button type="danger" size="sm" icon="cesto" prefix="adi" label="Eliminar" title="Eliminar"
+            (click)="delete(hero)">ELIMINAR</plex-button>
+        </td>
+      </tr>
+    </plex-table>
+
+    <div>
+      <!--Botón para crear un nuevo héroe-->
+      <plex-button type="success" size="sm" label=" NUEVO HEROE" icon="plus" (click)="createHero()">NUEVO
+        HEROE</plex-button>
+    </div>
   </plex-layout-main>
 
   <plex-layout-sidebar type="invert">
-    <ng-container *ngIf="selectedHero as hero; else noHeroSelected">
-      <div>
-      
-      <h2>{{hero.name | uppercase}} Details</h2>
-      
-  </div>
-        <div>
-          <label>
-            id:
-          </label>{{hero.id}}
-        </div>
-        <div>
-          <label for="hero-name">Hero name: </label>
-          <input id="hero-name" [(ngModel)]="hero.name" placeholder="Hero name"/>
-        </div>
-        <div>
-          <label for="hero-heroClass">Hero class: </label>
-          <input id="hero-heroClass" [(ngModel)]="hero.heroClass" placeholder="Hero class"/>
-        </div>
-        <div>
-          <plex-button type="warning" size="sm" icon="cruz" prefix="adi"(click)="selectedHero=null" title="Cancelar">CANCELAR</plex-button>
-          <plex-button type="success" size="sm" icon="check" prefix="adi"(click)="save()" title="Guardar">GUARDAR</plex-button>
-        </div>
-        
-    </ng-container>
-          <ng-template #noHeroSelected>
-            <p>Selecciona un héroe de la lista para ver sus detalles.</p>
-          </ng-template>
+    <!--Mostrar el detalle del héroe seleccionado o un mensaje si no hay héroe seleccionado-->
+    <plex-grid>
+      <ng-container *ngIf="selectedHero as hero; else noHeroSelected">
+        <app-hero-detail type="invert" [hero]="hero" (saved)="onHeroSaved($event)" (cancelled)="selectedHero = null">
+        </app-hero-detail>
+      </ng-container>
+      <ng-template #noHeroSelected>
+        <plex-title titulo="Seleccione un héroe de la lista"></plex-title>
+      </ng-template>
+    </plex-grid>
   </plex-layout-sidebar>
 </plex-layout>
-
-
-<div>
-  <label for="new-hero">Hero name: </label>
-  <input id="new-hero" #heroName/>
-  <label for="new-hero">Hero class: </label>
-  <input id="new-hero" #heroClass/>
-  <!-- (click) passes input value to add() and then clears the input -->
-  <button type="button" class="add-button" (click)="add(heroName.value, heroClass.value); heroName.value=''; heroClass.value=''">
-    Add hero
-  </button>
-</div>
-

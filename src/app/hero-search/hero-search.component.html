@@ -1,26 +1,22 @@
-<div id="search-component">
-  <label for="search-box">Hero Search</label>
-  <input #searchBox id="search-box" (input)="search(searchBox.value)" />
+<plex-layout [main]="12">
+  <plex-layout-main>
+    <div class="hero-search-grid">
+      <div id="search-component">
+        <plex-title titulo="HERO SEARCH" size="sm" type="success"></plex-title>
+        <input #searchBox id="search-box" placeholder="Hero name" (input)="search(searchBox.value)" />
+      </div>
 
-  <ul class="search-result">
-    <li *ngFor="let hero of heroes$ | async" >
-      <a routerLink="/detail/{{hero.id}}">
-        {{hero.name}} - <span class="heroClass">{{hero.heroClass}}</span>
-      </a>
-    </li>
-  </ul>
-</div>
+      <div id="searchByClass-component">
+        <plex-title titulo="CLASS SEARCH" size="sm" type="success"></plex-title>
+        <input #classSearchBox id="search-box-class" placeHolder="Hero class"
+          (input)="searchByClass(classSearchBox.value)" />
+      </div>
 
-<div id="searchByClass-component">
-  <label for="search-box-class">Class filter</label>
-  <input #classSearchBox id="search-box-class"
-         (input)="searchByClass(classSearchBox.value)" />
-
-  <ul class="searchByClass-result">
-    <li *ngFor="let hero of heroesByClass$ | async">
-      <a routerLink="/detail/{{hero.id}}">
-        {{hero.name}} - <span class="heroClass">{{hero.heroClass}}</span>
-      </a>
-    </li>
-  </ul>
-</div>
+      <div class="hero-search-clear">
+        <plex-button type="info" size="lg" icon="restore" label="Limpiar búsquedas"
+          (click)="clearSearch(searchBox, classSearchBox)">
+        </plex-button>
+      </div>
+    </div>
+  </plex-layout-main>
+</plex-layout>

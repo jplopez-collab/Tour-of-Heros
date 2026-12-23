@@ -1,8 +1,10 @@
-<h2>Top Heroes</h2>
-<div class="heroes-menu">
-    <a *ngFor="let hero of heroes"
-        routerLink="/detail/{{hero.id}}">
-        {{hero.name}}
-    </a>
-</div>
-<app-hero-search></app-hero-search>
+<plex-layout [main]="12">
+    <plex-layout-main>
+        <plex-title titulo="TOP HEROS" size="lg"></plex-title>
+
+        <div class="heroes-menu">
+            <plex-button *ngFor="let hero of heroes" routerLink="/detail/{{hero.id}}" type="info" size="lg">
+                {{hero.name}}
+            </plex-button>
+        </div>
+        <app-hero-search></app-hero-search>
